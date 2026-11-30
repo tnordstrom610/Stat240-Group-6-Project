@@ -100,7 +100,7 @@ Each student belongs to only one study-time group, so the groups are independent
 
 Based on our sample statistics, the Higher study-time group has an average final grade of 13.18, while the Lower study-time group has an average of 11.58. The estimated difference between the group averages is 1.60 points.
 
-#### Hypothesis
+### Hypothesis
 
 - $H_0: \mu_H - \mu_L = 0$
 - $H_A: \mu_H - \mu_L \ne 0$
