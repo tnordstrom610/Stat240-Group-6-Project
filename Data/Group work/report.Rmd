@@ -1,0 +1,67 @@
+---
+title: "Does Studying More Lead to Higher Grades"
+author: "Jed Lehrich, Tyler Nordstrom, Taylor Johnson, Mason Trinkner"
+output: html_document
+date: "2026-11-30"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(tidyverse)
+por_clean <- read_csv("por_clean.csv")
+```
+
+# Introduction
+
+# Background
+
+The table below shows how many students fall into each weekly studytime category
+
+```{r}
+por_clean %>%
+  mutate(hours = case_when(
+    studytime == 1 ~ "Under 2 hrs",
+    studytime == 2 ~ "2 to 5 hrs",
+    studytime == 3 ~ "5 to 10 hrs",
+    studytime == 4 ~ "Over 10 hrs")) %>%
+  count(studytime, hours)
+```
+Most students study under 5 hours a week and only 35 study more than 10 hours
+
+Some students have a final grade of 0. These students most likely dropped the course
+
+```{r}
+por_clean %>%
+  filter(G3 == 0) %>%
+  count(study_group)
+```
+All 15 zeros are in the lower group, we are keeping them in the analysis, but they'll pull the Lower group's average down
+
+The table below compares the two study time groups
+
+```{r}
+por_clean %>%
+  group_by(study_group) %>%
+  summarize(n = n(),
+            mean_grade = mean(G3),
+            sd_grade = sd(G3))
+```
+Students in the Higher group averaged about 13.2 out of 20, compared to about 11.6 for the Lower group
+
+The graph below shows the spread of final grades in each group and the red dot marks each groups average
+
+```{r}
+means <- por_clean %>%
+  group_by(study_group) %>%
+  summarize(G3 = mean(G3))
+
+ggplot(por_clean, aes(x = study_group, y = G3)) +
+  geom_boxplot() +
+  geom_point(data = means, col = "red", size = 3) +
+  labs(x = "Study time group", y = "Final grade (out of 20)")
+```
+Students who study more tend to have higher final grades, the low points near 0 are all in the Lower group
+
+# Statistical Analysis
+
+# Discussion
