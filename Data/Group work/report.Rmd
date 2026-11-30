@@ -90,4 +90,30 @@ Students who study more tend to have higher final grades, the low points near 0 
 
 # Statistical Analysis
 
+We want to determine whether students who study at least five hours per week have a different average final Portuguese grade than students who study fewer than five hours per week.
+
+Our parameter of interest is the difference between the population mean final grades of the two study-time groups, which is the average grade of the Higher group minus the average grade of the Lower group. Let $\mu_H$ and $\mu_L$ be the population mean final grades for the higher and lower study-time groups, respectively.
+
+We will use a **Welch two-sample $t$-test** to compare mean final grades. The explanatory variable is study-time group, and the response variable is final Portuguese grade.
+
+Each student belongs to only one study-time group, so the groups are independent. Although the grade distributions may not be perfectly normal, both groups have relatively large sample sizes (132 and 517 students). Therefore, the Central Limit Theorem supports using the t-test. 
+
+Based on our sample statistics, the Higher study-time group has an average final grade of 13.18, while the Lower study-time group has an average of 11.58. The estimated difference between the group averages is 1.60 points.
+
+#### Hypothesis
+
+- $H_0: \mu_H - \mu_L = 0$
+- $H_A: \mu_H - \mu_L \ne 0$
+
+We will use a significance level of $\alpha=0.5$
+
+### Statistical testing
+
+```{r}
+t.test(G3 ~ study_group,
+       data = por_clean,
+       var.equal = FALSE,
+       conf.level = 0.95)
+```
+
 # Discussion
