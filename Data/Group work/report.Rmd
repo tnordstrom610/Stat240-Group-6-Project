@@ -13,15 +13,18 @@ por_clean <- read_csv("por_clean.csv")
 
 # Introduction
 
-A student's academic performance can be influenced by many factors, including time spent studying. Understanding how study time effects grades is important in helping students develop the correct study habits to succeed academically.
+A student's academic performance can be influenced by many factors, including time spent studying. Understanding how study time
+effects grades is important in helping students develop the correct study habits to succeed academically.
 
 ### Question of interest
 
-Does the mean final Portuguese grade differ between students who report lower and higher weekly study time at the two schools in the study?
+Does the mean final Portuguese grade differ between students who report lower and higher weekly study time at the two schools 
+in the study?
 
 ### Thesis Statement
 
-We find strong evidence that students who study 5 or more hours a week earn higher final Portuguese grades on average than students who study less, by about 1.6 points out of 20.
+We find strong evidence that students who study 5 or more hours a week earn higher final Portuguese grades on average than 
+students who study less, by about 1.6 points out of 20.
 
 # Background
 
@@ -30,6 +33,7 @@ We find strong evidence that students who study 5 or more hours a week earn high
 In 2008 Paulo Cortez and Alice Silva looked at data from two Portuguese secondary schools reported how grades in Mathematics and
 Portuguese differ based on levels of studying. This data was collected from school reports and questionnaires from the two
 schools. 
+https://archive.ics.uci.edu/dataset/320/student+performance
 
 ### Key Variables
 
@@ -90,15 +94,22 @@ Students who study more tend to have higher final grades, the low points near 0 
 
 # Statistical Analysis
 
-We want to determine whether students who study at least five hours per week have a different average final Portuguese grade than students who study fewer than five hours per week.
+We want to determine whether students who study at least five hours per week have a different average final Portuguese grade
+than students who study fewer than five hours per week.
 
-Our parameter of interest is the difference between the population mean final grades of the two study-time groups, which is the average grade of the Higher group minus the average grade of the Lower group. Let $\mu_H$ and $\mu_L$ be the population mean final grades for the higher and lower study-time groups, respectively.
+Our parameter of interest is the difference between the population mean final grades of the two study-time groups, which is the
+average grade of the Higher group minus the average grade of the Lower group. Let $\mu_H$ and $\mu_L$ be the population mean 
+final grades for the higher and lower study-time groups, respectively.
 
-We will use a **Welch two-sample $t$-test** to compare mean final grades. The explanatory variable is study-time group, and the response variable is final Portuguese grade.
+We will use a **Welch two-sample $t$-test** to compare mean final grades. The explanatory variable is study-time group, and the 
+response variable is final Portuguese grade.
 
-Each student belongs to only one study-time group, so the groups are independent. Although the grade distributions may not be perfectly normal, both groups have relatively large sample sizes (132 and 517 students). Therefore, the Central Limit Theorem supports using the t-test. 
+Each student belongs to only one study-time group, so the groups are independent. Although the grade distributions may not be 
+perfectly normal, both groups have relatively large sample sizes (132 and 517 students). Therefore, the Central Limit Theorem 
+supports using the t-test. 
 
-Based on our sample statistics, the Higher study-time group has an average final grade of 13.18, while the Lower study-time group has an average of 11.58. The estimated difference between the group averages is 1.60 points.
+Based on our sample statistics, the Higher study-time group has an average final grade of 13.18, while the Lower study-time 
+group has an average of 11.58. The estimated difference between the group averages is 1.60 points.
 
 ### Hypothesis
 
@@ -118,6 +129,15 @@ t.test(G3 ~ study_group,
 
 # Discussion
 
-Students that studied 5 or more hours scored 1-2 points higher than the people that studied less. Even more so, the people that studied over 10 hours (the group with most studying), did 1-3 points better than students that studied under 2 hours (the group with least studying). However, this simply shows a link, not causation. We can not claim that students did better because they studied more. We can only establish a link between time studied, and how well a student does. 
-However, this study has a few limitations. First off, study time was self reported, so some bias is liekly involved in this data since students may claim to study more to look better when in reality they studied less, or vice versa. Also, the group that studied over 10 hours was only 35 people, a reletivly small group, so these comparisons are less certain. The data also comes from only 2 schools in portugal, so it is not a very diverse set of data. There are 15 grades of 0, which likely mean the student dropped the course. All 15 of these students were in the lower group. However, even with those students removed the gap is still about 1.3 points. Future research could record exact study hours, include more schools, and account for factors like past failures or absences.
+Students that studied 5 or more hours scored 1-2 points higher than the people that studied less. Even more so, the people that
+studied over 10 hours (the group with most studying), did 1-3 points better than students that studied under 2 hours (the group 
+with least studying). However, this simply shows a link, not causation. We can not claim that students did better because they
+studied more. We can only establish a link between time studied, and how well a student does. 
+However, this study has a few limitations. First off, study time was self reported, so some bias is liekly involved in this
+data since students may claim to study more to look better when in reality they studied less, or vice versa. Also, the group
+that studied over 10 hours was only 35 people, a reletivly small group, so these comparisons are less certain. The data also 
+comes from only 2 schools in portugal, so it is not a very diverse set of data. There are 15 grades of 0, which likely mean the 
+student dropped the course. All 15 of these students were in the lower group. However, even with those students removed the gap
+is still about 1.3 points. Future research could record exact study hours, include more schools, and account for factors like
+past failures or absences.
 
