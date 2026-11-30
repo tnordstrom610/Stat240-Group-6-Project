@@ -127,12 +127,17 @@ t.test(G3 ~ study_group,
        conf.level = 0.95)
 ```
 
+### Interpretation
+
+The Welch two-sample t-test produced a test statistic of $t=5.893$, with 245.18 degrees of freedom and a p-value of $1.247\times10^{-8}$. Since the p-value is much smaller than our significance level of 0.05, we reject the null hypothesis. **There is statistically significant evidence that the population mean final grades differ between students in the Higher and Lower study-time groups.** The 95% confidence interval for the difference in population means (Higher minus Lower) is (1.066, 2.137). This suggests that the Higher study-time group has a population mean final grade between approximately 1.07 and 2.14 points higher than the Lower study-time group.
+
 # Discussion
 
 Students that studied 5 or more hours scored 1-2 points higher than the people that studied less. Even more so, the people that
 studied over 10 hours (the group with most studying), did 1-3 points better than students that studied under 2 hours (the group 
 with least studying). However, this simply shows a link, not causation. We can not claim that students did better because they
 studied more. We can only establish a link between time studied, and how well a student does. 
+
 However, this study has a few limitations. First off, study time was self reported, so some bias is liekly involved in this
 data since students may claim to study more to look better when in reality they studied less, or vice versa. Also, the group
 that studied over 10 hours was only 35 people, a reletivly small group, so these comparisons are less certain. The data also 
