@@ -129,7 +129,12 @@ t.test(G3 ~ study_group,
 
 ### Interpretation
 
-The Welch two-sample t-test produced a test statistic of $t=5.893$, with 245.18 degrees of freedom and a p-value of $1.247\times10^{-8}$. Since the p-value is much smaller than our significance level of 0.05, we reject the null hypothesis. **There is statistically significant evidence that the population mean final grades differ between students in the Higher and Lower study-time groups.** The 95% confidence interval for the difference in population means (Higher minus Lower) is (1.066, 2.137). This suggests that the Higher study-time group has a population mean final grade between approximately 1.07 and 2.14 points higher than the Lower study-time group.
+The Welch two-sample t-test produced a test statistic of $t=5.893$, with 245.18 degrees of freedom and a p-value of
+$1.247\times10^{-8}$. Since the p-value is much smaller than our significance level of 0.05, we reject the null hypothesis.
+**There is statistically significant evidence that the population mean final grades differ between students in the Higher and 
+Lower study-time groups.** The 95% confidence interval for the difference in population means (Higher minus Lower) is (1.066, 
+2.137). This suggests that the Higher study-time group has a population mean final grade between approximately 1.07 and 2.14 
+points higher than the Lower study-time group.
 
 # Discussion
 
@@ -138,11 +143,12 @@ studied over 10 hours (the group with most studying), did 1-3 points better than
 with least studying). However, this simply shows a link, not causation. We can not claim that students did better because they
 studied more. We can only establish a link between time studied, and how well a student does. 
 
-However, this study has a few limitations. First off, study time was self reported, so some bias is liekly involved in this
+However, this study has a few limitations. First off, study time was self reported, so some bias is likely involved in this
 data since students may claim to study more to look better when in reality they studied less, or vice versa. Also, the group
 that studied over 10 hours was only 35 people, a reletivly small group, so these comparisons are less certain. The data also 
-comes from only 2 schools in portugal, so it is not a very diverse set of data. There are 15 grades of 0, which likely mean the 
-student dropped the course. All 15 of these students were in the lower group. However, even with those students removed the gap
-is still about 1.3 points. Future research could record exact study hours, include more schools, and account for factors like
-past failures or absences.
+comes from only 2 schools in Portugal, so the data set is not very diverse. There are 15 grades of 0, which likely mean the 
+student dropped the course. All 15 of these students were in the lower group. However, even with those students removed the gap 
+is still about 1.3 points. Future research could record exact study hours rather than just 4 groups, include more schools to 
+make the data more representative, and account for factors like past failures or absences that may explain reasoning behind low 
+grades.
 
