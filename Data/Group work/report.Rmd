@@ -153,17 +153,43 @@ We will use a significance level of $\alpha=0.05$
 ### Statistical testing
 
 ```{r}
-t.test(G3 ~ study_group,
-       data = por_clean,
-       var.equal = FALSE,
-       conf.level = 0.95)
+test_main <- t.test(G3 ~ study_group, data = por_clean)
+
+no_zeros <- por_clean %>% filter(G3 > 0)
+test_nz <- t.test(G3 ~ study_group, data = no_zeros)
+
+extremes <- por_clean %>%
+  filter(studytime %in% c(1, 4)) %>%
+  mutate(studytime = factor(studytime, levels = c(4, 1)))
+test_ext <- t.test(G3 ~ studytime, data = extremes)
+
+summarize_test <- function(test, label) {
+  tibble(Comparison = label,
+         Difference = test$estimate[1] - test$estimate[2],
+         `95% CI lower` = test$conf.int[1],
+         `95% CI upper` = test$conf.int[2],
+         `p-value` = format(test$p.value, digits = 3))
+}
+
+bind_rows(
+  summarize_test(test_main, "Higher vs. Lower (all students)"),
+  summarize_test(test_nz, "Higher vs. Lower (zeros removed)"),
+  summarize_test(test_ext, "Over 10 hrs vs. Under 2 hrs")
+) %>%
+  knitr::kable(digits = 2)
 ```
 
 ### Interpretation
 
-The Welch two-sample t-test produced a test statistic of $t=5.893$, with 245.18 degrees of freedom and a p-value of
-$1.247\times10^{-8}$. Since the p-value is much smaller than our significance level of 0.05, we reject the null hypothesis.
-**We repeated the same test after removing the 15 students with a final grade of 0. The estimated difference shrinks to 1.26 points, with a 95% confidence interval of (0.75, 1.77) and a p-value of about 2.4 × 10⁻⁶, so we still reject the null hypothesis.* The 95% confidence interval for the difference in population means (Higher minus Lower) is (1.066, 2.137). This suggests that the Higher study-time group has a population mean final grade between approximately 1.07 and 2.14 points higher than the Lower study-time group.
+The Welch two-sample t-test produced a test statistic of $t=5.893$, with 245.18 degrees of freedom and a p-value of $1.247\times10^{-8}$. Since the 
+p-value is much smaller than our significance level of 0.05, we reject the null hypothesis. The 95% confidence interval for the difference in 
+population means (Higher minus Lower) is (1.07, 2.14).
+
+We repeated the same test after removing the 15 students with a final grade of 0. The estimated difference is 1.26 points, with a 95% confidence 
+interval of (0.75, 1.77) and a p-value of about $2.4\times10^{-6}$, so we still reject the null hypothesis.
+
+Comparing only the two extreme groups (over 10 hours vs. under 2 hours), the estimated difference is 2.21 points, with a 95% confidence interval of 
+(1.09, 3.34) and a p-value of about 0.00025. Because the over-10-hours group has only 35 students, this estimate is less precise.
 
 # Discussion
 
@@ -172,8 +198,16 @@ studied over 10 hours (the group with most studying), did 1-3 points better than
 with least studying). However, this simply shows a link, not causation. We can not claim that students did better because they
 studied more. We can only establish a link between time studied, and how well a student does. 
 
+The boxplot also shows that the top grades reach about the same height in both groups, with students scoring as high as 19 out of 20 in each. This 
+suggests that studying more mainly raises the typical student's grade rather than the best possible grade. Some students reach top scores while 
+studying less, possibly because of prior knowledge or natural strength in the subject.
+
 However, this study has a few limitations. First off, study time was self reported, so some bias is likely involved in this
 data since students may claim to study more to look better when in reality they studied less, or vice versa. Also, the group
 that studied over 10 hours was only 35 people, a reletivly small group, so these comparisons are less certain. The data also 
 comes from only 2 schools in Portugal, so the data set is not very diverse. There are 15 grades of 0, which likely mean the 
-student dropped the course. All 15 of these students were in the lower group. To check that these students were not creating the difference, we reran the analysis without them. The gap shrank from about 1.6 to about 1.3 points, but it was still clearly present, so the zeros make the difference look somewhat larger without being the reason it exists. Future research could record exact study hours rather than just 4 groups, and include students from more schools and from other countries with different school systems, so the results apply more broadly. It could also look at other subjects such as math, and account for factors like past failures or absences that may explain low grades.
+student dropped the course. All 15 of these students were in the lower group. To check that these students were not creating the difference, we 
+reran the analysis without them. The gap shrank from about 1.6 to about 1.3 points, but it was still clearly present, so the zeros make the 
+difference look somewhat larger without being the reason it exists. Future research could record exact study hours rather than just 4 groups, and 
+include students from more schools and from other countries with different school systems, so the results apply more broadly. It could also look at 
+other subjects such as math, and account for factors like past failures or absences that may explain low grades.
