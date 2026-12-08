@@ -16,6 +16,8 @@ por_clean <- read_csv("por_clean.csv")
 A student's academic performance can be influenced by many factors, including time spent studying. Understanding how study time
 effects grades is important in helping students develop the correct study habits to succeed academically.
 
+In this report, the "lower" study-time group is students who study under 5 hours a week, and the "higher" group is students who study 5 or more hours a week. The survey only recorded study time in four ranges (under 2 hours, 2 to 5 hours, 5 to 10 hours, and over 10 hours), so 5 hours is the natural point to split the students into two groups.
+
 ### Question of interest
 
 Does the mean final Portuguese grade differ between students who report lower and higher weekly study time at the two schools 
@@ -63,7 +65,7 @@ por_clean %>%
   filter(G3 == 0) %>%
   count(study_group)
 ```
-All 15 zeros are in the lower group, we are keeping them in the analysis, but they'll pull the Lower group's average down
+All 15 zeros are in the lower group. We keep them in our main analysis, but because they pull the lower group's average down, we also repeat the analysis with these students removed to make sure they are not driving our results.
 
 The table below compares the two study time groups
 
@@ -81,16 +83,46 @@ Students in the Higher group averaged about 13.2 out of 20, compared to about 11
 The graph below shows the spread of final grades in each group and the red dot marks each groups average
 
 ```{r}
-means <- por_clean %>%
+por_plot <- por_clean %>%
+  mutate(study_group = factor(study_group, levels = c("Lower", "Higher")))
+
+means <- por_plot %>%
   group_by(study_group) %>%
   summarize(G3 = mean(G3))
 
-ggplot(por_clean, aes(x = study_group, y = G3)) +
-  geom_boxplot() +
-  geom_point(data = means, col = "red", size = 3) +
-  labs(x = "Study time group", y = "Final grade (out of 20)")
+ggplot(por_plot, aes(x = study_group, y = G3, fill = study_group)) +
+  geom_boxplot(alpha = 0.6, show.legend = FALSE) +
+  geom_point(data = means, col = "red", size = 3, show.legend = FALSE) +
+  labs(title = "Final Portuguese grades by weekly study time",
+       x = "Study time group (Lower = under 5 hrs/week, Higher = 5+ hrs/week)",
+       y = "Final grade (out of 20)") +
+  theme_minimal()
 ```
 Students who study more tend to have higher final grades, the low points near 0 are all in the Lower group
+
+The graph below breaks the students into all four study-time ranges. Each dot is the average final grade for that range, and the bars show how precise each average is. Wider bars mean fewer students.
+
+```{r}
+cat_summary <- por_clean %>%
+  group_by(studytime) %>%
+  summarize(n = n(), mean_grade = mean(G3), se = sd(G3) / sqrt(n)) %>%
+  mutate(hours = factor(case_when(
+    studytime == 1 ~ "Under 2 hrs",
+    studytime == 2 ~ "2 to 5 hrs",
+    studytime == 3 ~ "5 to 10 hrs",
+    studytime == 4 ~ "Over 10 hrs"),
+    levels = c("Under 2 hrs", "2 to 5 hrs", "5 to 10 hrs", "Over 10 hrs")))
+
+ggplot(cat_summary, aes(x = hours, y = mean_grade)) +
+  geom_point(size = 3, col = "red") +
+  geom_errorbar(aes(ymin = mean_grade - 1.96 * se,
+                    ymax = mean_grade + 1.96 * se), width = 0.2) +
+  labs(title = "Average final grade by weekly study time",
+       x = "Weekly study time", y = "Average final grade (out of 20)") +
+  theme_minimal()
+```
+
+Average grades rise from under 2 hours up to 5 to 10 hours, then level off. The over-10-hours group has the widest bar because it has only 35 students.
 
 # Statistical Analysis
 
@@ -131,10 +163,7 @@ t.test(G3 ~ study_group,
 
 The Welch two-sample t-test produced a test statistic of $t=5.893$, with 245.18 degrees of freedom and a p-value of
 $1.247\times10^{-8}$. Since the p-value is much smaller than our significance level of 0.05, we reject the null hypothesis.
-**There is statistically significant evidence that the population mean final grades differ between students in the Higher and 
-Lower study-time groups.** The 95% confidence interval for the difference in population means (Higher minus Lower) is (1.066, 
-2.137). This suggests that the Higher study-time group has a population mean final grade between approximately 1.07 and 2.14 
-points higher than the Lower study-time group.
+**We repeated the same test after removing the 15 students with a final grade of 0. The estimated difference shrinks to 1.26 points, with a 95% confidence interval of (0.75, 1.77) and a p-value of about 2.4 × 10⁻⁶, so we still reject the null hypothesis.* The 95% confidence interval for the difference in population means (Higher minus Lower) is (1.066, 2.137). This suggests that the Higher study-time group has a population mean final grade between approximately 1.07 and 2.14 points higher than the Lower study-time group.
 
 # Discussion
 
@@ -147,8 +176,4 @@ However, this study has a few limitations. First off, study time was self report
 data since students may claim to study more to look better when in reality they studied less, or vice versa. Also, the group
 that studied over 10 hours was only 35 people, a reletivly small group, so these comparisons are less certain. The data also 
 comes from only 2 schools in Portugal, so the data set is not very diverse. There are 15 grades of 0, which likely mean the 
-student dropped the course. All 15 of these students were in the lower group. However, even with those students removed the gap 
-is still about 1.3 points. Future research could record exact study hours rather than just 4 groups, include more schools to 
-make the data more representative, and account for factors like past failures or absences that may explain reasoning behind low 
-grades.
-
+student dropped the course. All 15 of these students were in the lower group. To check that these students were not creating the difference, we reran the analysis without them. The gap shrank from about 1.6 to about 1.3 points, but it was still clearly present, so the zeros make the difference look somewhat larger without being the reason it exists. Future research could record exact study hours rather than just 4 groups, and include students from more schools and from other countries with different school systems, so the results apply more broadly. It could also look at other subjects such as math, and account for factors like past failures or absences that may explain low grades.
